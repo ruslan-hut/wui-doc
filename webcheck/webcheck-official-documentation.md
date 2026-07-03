@@ -279,7 +279,9 @@ VARIANT_BOOL **OnlineToOffline** (string XML)
 Приклад переданого XML :
 
 ```
-<InputParameters><Parameters FN="7000000000" />  </InputParameters>
+<InputParameters>
+<Parameters FN="7000000000" />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -306,7 +308,9 @@ VARIANT_BOOL **SetSignSettings**(string XML)
 Приклад XML, що передається :
 
 ```
-<InputParameters><Parameters FN="7000000000" KeyPath = "C:\\ProgramData\\WebCheck\\Keys\\Key-6.dat" KeyPass = "tect3"  />  </InputParameters>
+<InputParameters>
+<Parameters FN="7000000000" KeyPath = "C:\\ProgramData\\WebCheck\\Keys\\Key-6.dat" KeyPass = "tect3"  />
+</InputParameters>
 ```
 
 Опис структури :
@@ -325,7 +329,9 @@ VARIANT_BOOL **Initialization** (string XML)
 Приклад XML, що передається :
 
 ```
-<InputParameters><Parameters FN="7000000000"/> FN фіскальний номер виданий податковою </InputParameters>
+<InputParameters>
+<Parameters FN="7000000000"/> FN фіскальний номер виданий податковою
+</InputParameters>
 ```
 
 Опис структури
@@ -338,7 +344,14 @@ VARIANT_BOOL **Initialization** (string XML)
 **Повертається:**  Команда **Initialization ()** повертає Істина (true) / Брехня (false) , результат виконання команди отримуємо через **StatusBarXML ()** :
 
 ```
-<OutputParameters><ParametersErr=0"TIN="FN="7000000001"version="0.9.0.0 demo"license="30.12.2019" OfflineCount" "345543620" RegionSeparator="comma"/></OutputParameters>
+<OutputParameters>
+<Parameters
+Err=0"
+TIN="
+FN="7000000001"
+version="0.9.0.0 demo"
+license="30.12.2019" OfflineCount" "345543620" RegionSeparator="comma"/>
+</OutputParameters>
 ```
 
 Опис структури повертається XML для команди **Initialization ()**:
@@ -360,7 +373,9 @@ VARIANT_BOOL **GetCurrentStatus**(string XML)
 **Параметри:**  Рядок XML  
 
 ```
-<InputParameters><Parameters FN="7000000000"/> - FN фіскальний номер виданий податковою </InputParameters>
+<InputParameters>
+<Parameters FN="7000000000"/> - FN фіскальний номер виданий податковою
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -374,7 +389,14 @@ VARIANT_BOOL **GetCurrentStatus**(string XML)
  Команда **GetCurrentStatus()** повертає Істина(true)/Брехня(false) , результат виконання команди **GetCurrentStatus()** (отриманий через **StatusBarXML()**): :
 
 ```
-<OutputParameters><ParametersErr="0"FN="1000000001"ShiftNumber="1"LocalCheckNumber="0"Cashier="Сидороренко Василь Леонідович"/></OutputParameters>
+<OutputParameters>
+<Parameters
+Err="0"
+FN="1000000001"
+ShiftNumber="1"
+LocalCheckNumber="0"
+Cashier="Сидороренко Василь Леонідович"/>
+</OutputParameters>
 ```
 
 для команди **GetCurrentStatus**,
@@ -417,7 +439,11 @@ VARIANT_BOOL **OpenShift** (string XML)
 Приклад переданого XML :
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер виданий податковою  OperatorID="1111111111"/> - ІПН оператора, вказується при введенні нового фіскального номеру або. )</InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер виданий податковою
+OperatorID="1111111111"/> - ІПН оператора, вказується при введенні нового фіскального номеру або. )
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -495,7 +521,33 @@ https://cabinet.tax.gov.ua/cashregs/check?date=yyyyMMdd&time=HHmm&id=NNNN…&sm=
 Приклад XML, що передається :
 
 ```
-<Check Number="4" - локальний номер чека в межах зміни FN="7000000001" - фіскальный номер реєстратора  OperationType="1" - тип операції 0-продаж/1-повернення uuid="f27d042b-e7bd-11e9-80e7-001b2171617e" унікальный номер чека у вашій обліковій системі><L  email="[ssukhenko@ttt.ua](mailto:ssukhenko@ttt.ua)" - email для відправки чека UP1="перший рядок до блоку товарів"  UP2="другий рядок до блоку товарів" UP3="n рядок до блоку товарів" DN1="перший рядок після блоку товарів" DN2="другий рядок після блоку товарів" DN3="n рядок після блоку товарів" /> <Goods> <Good Code="00059" Name="Банан" Quantity="1.000" Price="22.5" Sum="21.37" TaxRate="1" /> <Good Code="00060" - код товару у вашій обліковій системіName="Банан" - найменування товаруQuantity="1.000" - кількість товаруPrice="31.38" - ціна товаруSum="31.38" - сума товаруTaxRate="2" - ставка податку UKTZED="31.38" - Код УКТЗЕД (для підакцизний товарів)ExciseStamp="ABRO546581" - Акцизна марка Barcode="1234567890123"    /></Goods><Payments>	<Payment ID="1" Sum="21.38"/>	<Payment ID="2"  - номер форми оплат відповідно до таблиці налаштування (див.налаштування прро>інформація про ПРРО > кнопка Інфо)Sum="31.38" - сума платежу за формою оплати/></Payments></Check>
+<Check
+Number="4" - локальний номер чека в межах зміни
+FN="7000000001" - фіскальный номер реєстратора
+OperationType="1" - тип операції 0-продаж/1-повернення
+uuid="f27d042b-e7bd-11e9-80e7-001b2171617e" унікальный номер чека у вашій обліковій системі
+>
+<L  email="[ssukhenko@ttt.ua](mailto:ssukhenko@ttt.ua)" - email для відправки чека UP1="перший рядок до блоку товарів"  UP2="другий рядок до блоку товарів" UP3="n рядок до блоку товарів" DN1="перший рядок після блоку товарів" DN2="другий рядок після блоку товарів" DN3="n рядок після блоку товарів" />
+<Goods>
+<Good Code="00059" Name="Банан" Quantity="1.000" Price="22.5" Sum="21.37" TaxRate="1" />
+<Good
+Code="00060" - код товару у вашій обліковій системі
+Name="Банан" - найменування товару
+Quantity="1.000" - кількість товару
+Price="31.38" - ціна товару
+Sum="31.38" - сума товару
+TaxRate="2" - ставка податку UKTZED="31.38" - Код УКТЗЕД (для підакцизний товарів)
+ExciseStamp="ABRO546581" - Акцизна марка Barcode="1234567890123"
+/>
+</Goods>
+<Payments>
+<Payment ID="1" Sum="21.38"/>
+<Payment
+ID="2"  - номер форми оплат відповідно до таблиці налаштування (див.налаштування прро>інформація про ПРРО > кнопка Інфо)
+Sum="31.38" - сума платежу за формою оплати
+/>
+</Payments>
+</Check>
 ```
 
 Опис структури XML:
@@ -583,7 +635,11 @@ VARIANT_BOOL **ReportX** (string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000"- FN фіскальний номер виданий податковою  OperatorID="1111111111" - номер оператора /> </InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000"- FN фіскальний номер виданий податковою
+OperatorID="1111111111" - номер оператора />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -610,7 +666,8 @@ VARIANT_BOOL **ReportZ** (string XML)
 Приклад XML :
 
 ```
-<InputParameters><Parameters FN="7000000000"   Operatorid = "1111111111"  />- FN фіскальний номер реєстратора, за яким виконується закриття зміни </InputParameters>
+<InputParameters>
+<Parameters FN="7000000000"   Operatorid = "1111111111"  />- FN фіскальний номер реєстратора, за яким виконується закриття зміни </InputParameters>
 ```
 
 Опис структури XML:
@@ -623,7 +680,15 @@ VARIANT_BOOL **ReportZ** (string XML)
 **Значення, що повертається:**  Команда **ReportZ()** повертає Истина(true)/Ложь(false) , результат виконання команди **ReportZ()** (отриманий через **StatusBarXML()**): :
 
 ```
-<DAT FN="7000010562" TIN="34554362"><Z NO="1"><TXS N="А" TXPR="20" TXI="25" TXO="" SMI="152" SMO="" DTPR="0.00" DTI="0" DTO="0" TXTY="0" TXAL="0" /><M T="0" NM="ГОТІВКА" SMI="152" SMO="" /><NC NI="1" NO="0" /><IO T="0" NM="ГОТІВКА" SMI="0.00" SMO="0.00" /></Z><TS>20110801112601</TS></DAT>
+<DAT FN="7000010562" TIN="34554362">
+<Z NO="1">
+<TXS N="А" TXPR="20" TXI="25" TXO="" SMI="152" SMO="" DTPR="0.00" DTI="0" DTO="0" TXTY="0" TXAL="0" />
+<M T="0" NM="ГОТІВКА" SMI="152" SMO="" />
+<NC NI="1" NO="0" />
+<IO T="0" NM="ГОТІВКА" SMI="0.00" SMO="0.00" />
+</Z>
+<TS>20110801112601</TS>
+</DAT>
 ```
 
 #### Структура відповіді XML для команди ReportZ **()**:
@@ -688,7 +753,11 @@ VARIANT_BOOL **CashInOut** (string XML)
 Приклад XML :
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  SumIn="20.00" -сума внеску, обов’язкова наявність внеска або видачі  SumOut="20.00" -сума видачі, обов’язкова наявність внеска або видачі /></InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+SumIn="20.00" -сума внеску, обов’язкова наявність внеска або видачі  SumOut="20.00" -сума видачі, обов’язкова наявність внеска або видачі />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -702,7 +771,12 @@ VARIANT_BOOL **CashInOut** (string XML)
 **Значення, що повертається:**  Команда **CashInOut ()** повертає Истина(true)/Ложь(false), результат виконання команди **CashInOut ()** (отриманий через **StatusBarXML()**):
 
 ```
-<OutputParameters><Parameters Err="0"FN="700000001"  - локальний номер зміниCheckID="wFwnzEZPpow" />  - фіскальний номер</OutputParameters>
+<OutputParameters>
+<Parameters
+Err="0"
+FN="700000001"  - локальний номер зміни
+CheckID="wFwnzEZPpow" />  - фіскальний номер
+</OutputParameters>
 ```
 
 Опис структури XML, що повертається командою **CashInOut ()**:
@@ -724,7 +798,10 @@ VARIANT_BOOL **EPZtoCash** (string XML)
 Приклад XML :
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО   paymentid ="2"  sum="1.00"   pa="АТ ОЩАДБАНК"   pb="50939030"   pc="ВИДАЧА КОШТІВ"   pd="5355XXXXXXXX3839”  pe="96357PЭ"  psnm="MasterCard"   rrn="1212121212й" /></InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО   paymentid ="2"  sum="1.00"   pa="АТ ОЩАДБАНК"   pb="50939030"   pc="ВИДАЧА КОШТІВ"   pd="5355XXXXXXXX3839"  pe="96357PЭ"  psnm="MasterCard"   rrn="1212121212й" />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -745,7 +822,12 @@ VARIANT_BOOL **EPZtoCash** (string XML)
 **Значення, що повертається:**  Команда **EPZtoCash ()** повертає Истина(true)/Ложь(false), результат виконання команди **EPZtoCash ()** (отриманий через **StatusBarXML()**):
 
 ```
-<OutputParameters><Parameters Err="0"FN="700000001"  - локальний номер зміниCheckID="wFwnzEZPpow" />  - фіскальний номер</OutputParameters>
+<OutputParameters>
+<Parameters
+Err="0"
+FN="700000001"  - локальний номер зміни
+CheckID="wFwnzEZPpow" />  - фіскальний номер
+</OutputParameters>
 ```
 
 Опис структури XML, що повертається командою **EPZtoCash ()**:
@@ -767,7 +849,10 @@ VARIANT_BOOL **GetCheckByFiscalNumber** (string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  TaxNum="" - фіскальний номер чека для пошуку  type="1" /></InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО  TaxNum="" - фіскальний номер чека для пошуку  type="1" />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -795,7 +880,11 @@ VARIANT_BOOL  ShowPrintByCheckFn (string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  TaxNum="EHPcmRWQP6o" - фіскальний номер чека, який було зареєстровано на даному ПРРО /></InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+TaxNum="EHPcmRWQP6o" - фіскальний номер чека, який було зареєстровано на даному ПРРО />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -823,7 +912,10 @@ ShowPrintByCheckFn(`"<InputParameters><Parameters TaxNum='z' /></InputParameters
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  /></InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО  />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -850,7 +942,11 @@ VARIANT_BOOL **AddPayForm**(string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  PayFormName="Банк" - назва форми оплати, що додається /></InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+PayFormName="Банк" - назва форми оплати, що додається />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -869,7 +965,10 @@ VARIANT_BOOL **UpdatePayFrom**(string XML)
 Приклад XML, що передається :
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  PayFormName="Банк" - нова назва форми оплати  PayFormID="5" - ID форми оплати, яка коригується. Поточні форми оплати можливо отримати функцією GetSettingsRRO /></InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО  PayFormName="Банк" - нова назва форми оплати  PayFormID="5" - ID форми оплати, яка коригується. Поточні форми оплати можливо отримати функцією GetSettingsRRO />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -885,7 +984,10 @@ VARIANT_BOOL **UpdatePayFrom**(string XML)
 Приклад: 
 
 ```
-<InputParameters><ParametersErr="0"  NewPayForm="Измененная" - FN фіскальний номер ПРРО  /></InputParameters>
+<InputParameters>
+<Parameters
+Err="0"  NewPayForm="Измененная" - FN фіскальний номер ПРРО  />
+</InputParameters>
 ```
 
 ### Періодичний звіт
@@ -907,7 +1009,10 @@ VARIANT_BOOL **ShowPeriodReport** ()
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters CheckID="My779mJLQXI" - номер зареєстрованого чека з бази ПРРО  Dest="380667301539" -номер телефону, формат: 380667301539  messagetype="3"- тип повідомлення 1,2,3  FN="7000000512"- фіскальний номер /></InputParameters>
+<InputParameters>
+<Parameters
+CheckID="My779mJLQXI" - номер зареєстрованого чека з бази ПРРО  Dest="380667301539" -номер телефону, формат: 380667301539  messagetype="3"- тип повідомлення 1,2,3  FN="7000000512"- фіскальний номер />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -939,7 +1044,10 @@ VARIANT_BOOL **ShowPeriodReport** ()
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters TaxNum="My779mJLQXI" - номер зареєстрованого чека з бази ПРРО  FN="7000000512"  - фіскальний номер ПРРО /></InputParameters>
+<InputParameters>
+<Parameters
+TaxNum="My779mJLQXI" - номер зареєстрованого чека з бази ПРРО  FN="7000000512"  - фіскальний номер ПРРО />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -970,7 +1078,9 @@ VARIANT_BOOL **Finalization** (string XML)
 Приклад XML, що передається :
 
 ```
-<InputParameters><Parameters FN="7000000000"/> FN фіскальний номер виданий податковою </InputParameters>
+<InputParameters>
+<Parameters FN="7000000000"/> FN фіскальний номер виданий податковою
+</InputParameters>
 ```
 
 Опис структури
@@ -989,7 +1099,9 @@ VARIANT_BOOL **GetCheckFNbyUID**(string XML)
 Приклад XML, що передається :
 
 ```
-<InputParameters><Parameters FN="7000000000"  uid="VVVVV dddfffF"/> FN фіскальний номер виданий податковою </InputParameters>
+<InputParameters>
+<Parameters FN="7000000000"  uid="VVVVV dddfffF"/> FN фіскальний номер виданий податковою
+</InputParameters>
 ```
 
 Опис структури
@@ -1019,7 +1131,10 @@ VARIANT_BOOL **GetCheckFNbyUID**(string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  OperatorID="2"/> - ІПН оператора</InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО  OperatorID="2"/> - ІПН оператора
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -1042,7 +1157,11 @@ VARIANT_BOOL **GetCheckFNbyUID**(string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  /> </InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+/>
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -1066,7 +1185,11 @@ VARIANT_BOOL **GetCheckFNbyUID**(string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  /> </InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+/>
+</InputParameters>
 ```
 
 Описание структуры XML:
@@ -1090,7 +1213,11 @@ VARIANT_BOOL **GetCheckFNbyUID**(string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  /> </InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+/>
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -1111,7 +1238,11 @@ VARIANT_BOOL **GetCheckFNbyUID**(string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО pathdb="C:\\Users\\admin\\Desktop\\4000072198\\4000072198.db" - путь к файлу DB /> </InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+pathdb="C:\\Users\\admin\\Desktop\\4000072198\\4000072198.db" - путь к файлу DB />
+</InputParameters>
 ```
 
 Приклад з 1С  
@@ -1352,13 +1483,13 @@ WWW=[https://www.webchek.com.ua/](https://www.webchek.com.ua/)
 Для зовнішньої компоненти: “**AddIn.vk_WebCheck**” відповідно до Требования к разработке драйверов подключаемого оборудования. Версия 2.5 для команди “СформироватьЧек” тег  Payments має наступні параметри, приклад тега:
 
 ```
-<Payments Cash=”111.11” ElectronicPayment=”111.11” AdvancePayment=”111.11” Credit=”111.11” CashProvision=”111.11” >
+<Payments Cash="111.11" ElectronicPayment="111.11" AdvancePayment="111.11" Credit="111.11" CashProvision="111.11" >
 ```
 
 якщо вам необхідно використовувати різні форми оплати, замість стандартних використовувати тег описаний у прикладі нижче: 
 
 ```
-<Payments Pay1=”111.24” Pay2=”111.11” Pay3=”111.11” Pay4=”111.11” Pay5=”111.11” PayN= “...”  SMB =”111.00”>
+<Payments Pay1="111.24" Pay2="111.11" Pay3="111.11" Pay4="111.11" Pay5="111.11" PayN="..."  SMB="111.00">
 ```
 
 де N - номер форми оплати відповідно до таблиці “Форми оплати“, яку можливо знайти в  
@@ -1434,7 +1565,11 @@ VARIANT_BOOL **GetDocumentsByShift** (string XML)
 Пример передаваемого XML :
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  ShiftId="1"/> - локальний номер зміни ПРРО </InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+ShiftId="1"/> - локальний номер зміни ПРРО
+</InputParameters>
 ```
 
 Опис структур XML:
@@ -1448,7 +1583,8 @@ VARIANT_BOOL **GetDocumentsByShift** (string XML)
 Приклад: 
 
 ```
-<Checks  ShiftId='1'  - Номер зміни  FN='7000000512' - фіскальний номер > <Check NumFiscal='z2IR`A`wHsQ' - номер документа на сервері податкової NumLocal='3' - локальний номер документа DocDateTime='13.03.2021 20:12:14' - дата створення документа в базі ПРРО CheckDocType='0'  - тип документа, розшифровка нижче />  <Check NumFiscal='YHdijyc9j4U' NumLocal='4' DocDateTime='13.03.2021 20:12:15' CheckDocType='0'/></Checks>
+<Checks  ShiftId='1'  - Номер зміни  FN='7000000512' - фіскальний номер > <Check NumFiscal='z2IR`A`wHsQ' - номер документа на сервері податкової NumLocal='3' - локальний номер документа DocDateTime='13.03.2021 20:12:14' - дата створення документа в базі ПРРО CheckDocType='0'  - тип документа, розшифровка нижче />  <Check NumFiscal='YHdijyc9j4U' NumLocal='4' DocDateTime='13.03.2021 20:12:15' CheckDocType='0'/>
+</Checks>
 ```
 
  
@@ -1474,7 +1610,11 @@ VARIANT_BOOL **GetCheck** (string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  TaxNum="U6Bg330wTtA" - номер чека на сервері податкової   Type="2" - тип отримуємих даних XML\\ТЕКСТ /></InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+TaxNum="U6Bg330wTtA" - номер чека на сервері податкової   Type="2" - тип отримуємих даних XML\\ТЕКСТ />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -1498,7 +1638,11 @@ VARIANT_BOOL **GetShifts** (string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  ShiftMonth="06.2021"  - місяць змін /></InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+ShiftMonth="06.2021"  - місяць змін />
+</InputParameters>
 ```
 
 **Значення, що повертається:** Команда **GetShifts (**string XML**)** повертає Истина(true)/Ложь(false) результат виконання команди **GetShifts (**string XML**)** (отриманий через **StatusBarXML(**string XML)
@@ -1539,7 +1683,11 @@ VARIANT_BOOL **GetPeriodReport** (string XML)
 Приклад XML, що передається:
 
 ```
-<InputParameters><Parameters FN="7000000000" - FN фіскальний номер ПРРО  StartDate="28122021"  - початок периоду   EndDate="28122021"  - кінець периоду  /></InputParameters>
+<InputParameters>
+<Parameters
+FN="7000000000" - FN фіскальний номер ПРРО
+StartDate="28122021"  - початок периоду   EndDate="28122021"  - кінець периоду  />
+</InputParameters>
 ```
 
 **Значення, що передається:** Команда **GetPeriodReport (**string XML**)** повертає Истина(true)/Ложь(false), результат виконання команди **GetPeriodReport (**string XML**)** (отриманий через **StatusBarXML(**string XML)   
@@ -1659,7 +1807,11 @@ CardServ(<InputParameters>
 Приклад XML :
 
 ```
-CardServ(<InputParameters><Parameters type="privat" - тип протоколу передачі  dest="com3" - com порт / ip адреса терміналу/ написати demo для тестування  method="purchase" - метод який буде виконано на терміналі  amount="0.60" -сума яка буде прийнята від клієнта  merchantid="0" -індекDс мерчанта  subMerchant="I232323232" - код суб мерчанта (не обов'язковий реквізит) /></InputParameters>)
+CardServ(<InputParameters>
+<Parameters
+type="privat" - тип протоколу передачі
+dest="com3" - com порт / ip адреса терміналу/ написати demo для тестування  method="purchase" - метод який буде виконано на терміналі  amount="0.60" -сума яка буде прийнята від клієнта  merchantid="0" -індекDс мерчанта  subMerchant="I232323232" - код суб мерчанта (не обов'язковий реквізит) />
+</InputParameters>)
 ```
 
 Опис структури XML:
@@ -1685,7 +1837,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
 Приклад XML який повертає метод **Purchase :**
 
 ```
-<OutputParameters><Parameters paymentsystem="Visa" - платіжна система bankacquirer="приватбанк" - найменування банка еквайра  approvalcode="826346" - код авторизації  invoicenumber="1048890701" -номер чека підтвердженої транзакції  merchant="s1k90746" -номер мерчанта, яким здійснювалася операція  pan="4486********2575" - номер картки з урахуванням контрольної цифри  rrn="072074623209" - унікальний номер транзакції  terminalid="s1k90746" - ідентифікатор терміналу на хості  error="false" -наявність помилки (true/false)  errordescription="0" - опис помилки /></OutputParameters>
+<OutputParameters>
+<Parameters
+paymentsystem="Visa" - платіжна система
+bankacquirer="приватбанк" - найменування банка еквайра  approvalcode="826346" - код авторизації  invoicenumber="1048890701" -номер чека підтвердженої транзакції  merchant="s1k90746" -номер мерчанта, яким здійснювалася операція  pan="4486********2575" - номер картки з урахуванням контрольної цифри  rrn="072074623209" - унікальний номер транзакції  terminalid="s1k90746" - ідентифікатор терміналу на хості  error="false" -наявність помилки (true/false)  errordescription="0" - опис помилки />
+</OutputParameters>
 ```
 
 Опис структури XML:
@@ -1713,7 +1869,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
 Приклад XML :
 
 ```
-CardServ(<InputParameters><Parameters type="privat" - тип протоколу передачі  dest="com3" - com порт / ip адреса терміналу  method="withdrawal" - метод який буде виконано на терміналі  invoicenumber ="232322323" -номер чека транзакції яка відміняється  /></InputParameters>)
+CardServ(<InputParameters>
+<Parameters
+type="privat" - тип протоколу передачі
+dest="com3" - com порт / ip адреса терміналу  method="withdrawal" - метод який буде виконано на терміналі  invoicenumber ="232322323" -номер чека транзакції яка відміняється  />
+</InputParameters>)
 ```
 
 Опис структури XML:
@@ -1728,7 +1888,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
   **Значення, що повертається:** Методом **Withdrawal(**string XML**)** повертає Истина(true)/Ложь(false) результат виконання команди **Withdrawal(**string XML**)** (отриманий через **StatusBarXML(**string XML)
 
 ```
-<OutputParameters><Parameters paymentsystem="Visa" - платіжна система bankacquirer="приватбанк" - найменування банка еквайра  approvalcode="826346" - код авторизації  invoicenumber="1048890701" -номер чека підтвердженої транзакції  merchant="s1k90746" -номер мерчанта, яким здійснювалася операція  pan="4486********2575" - номер картки з урахуванням контрольної цифри  rrn="072074623209" - унікальний номер транзакції  terminalid="s1k90746" - ідентифікатор терміналу на хості  error="false" -наявність помилки (true/false)  errordescription="0" - опис помилки /></OutputParameters>
+<OutputParameters>
+<Parameters
+paymentsystem="Visa" - платіжна система
+bankacquirer="приватбанк" - найменування банка еквайра  approvalcode="826346" - код авторизації  invoicenumber="1048890701" -номер чека підтвердженої транзакції  merchant="s1k90746" -номер мерчанта, яким здійснювалася операція  pan="4486********2575" - номер картки з урахуванням контрольної цифри  rrn="072074623209" - унікальний номер транзакції  terminalid="s1k90746" - ідентифікатор терміналу на хості  error="false" -наявність помилки (true/false)  errordescription="0" - опис помилки />
+</OutputParameters>
 ```
 
 Опис структури XML:
@@ -1754,7 +1918,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
 Приклад XML :
 
 ```
-CardServ(<InputParameters><Parameters type="privat" - тип протоколу передачі  dest="com3" - com порт / ip адреса терміналу  method="refund" - метод який буде виконано на терміналі  amount="0.60" -сума яка буде прийнята від клієнта  merchantid="0" -індекс мерчанта  subMerchant="I232323232" - код суб мерчанта (не обов'язковий реквізит)  rrn="232323232" - rrn транзакції з продажу, на підставі якої робиться повернення коштів  /></InputParameters>)
+CardServ(<InputParameters>
+<Parameters
+type="privat" - тип протоколу передачі
+dest="com3" - com порт / ip адреса терміналу  method="refund" - метод який буде виконано на терміналі  amount="0.60" -сума яка буде прийнята від клієнта  merchantid="0" -індекс мерчанта  subMerchant="I232323232" - код суб мерчанта (не обов'язковий реквізит)  rrn="232323232" - rrn транзакції з продажу, на підставі якої робиться повернення коштів  />
+</InputParameters>)
 ```
 
 Опис структури XML:
@@ -1772,7 +1940,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
   **Значення, що повертається:** Методом **Refund (**string XML**)** повертає Истина(true)/Ложь(false) результат виконання команди **Refund (**string XML**)** (отриманий через **StatusBarXML(**string XML)
 
 ```
-<OutputParameters><Parameters paymentsystem="Visa" - платіжна система bankacquirer="приватбанк" - найменування банка еквайра  approvalcode="826346" - код авторизації  invoicenumber="1048890701" -номер чека підтвердженої транзакції  merchant="s1k90746" -номер мерчанта, яким здійснювалася операція  pan="4486********2575" - номер картки з урахуванням контрольної цифри  rrn="072074623209" - унікальний номер транзакції  terminalid="s1k90746" - ідентифікатор терміналу на хості  error="false" -наявність помилки (true/false)  errordescription="0" - опис помилки /></OutputParameters>
+<OutputParameters>
+<Parameters
+paymentsystem="Visa" - платіжна система
+bankacquirer="приватбанк" - найменування банка еквайра  approvalcode="826346" - код авторизації  invoicenumber="1048890701" -номер чека підтвердженої транзакції  merchant="s1k90746" -номер мерчанта, яким здійснювалася операція  pan="4486********2575" - номер картки з урахуванням контрольної цифри  rrn="072074623209" - унікальний номер транзакції  terminalid="s1k90746" - ідентифікатор терміналу на хості  error="false" -наявність помилки (true/false)  errordescription="0" - опис помилки />
+</OutputParameters>
 ```
 
 Опис структури XML:
@@ -1798,7 +1970,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
 Приклад XML :
 
 ```
-CardServ(<InputParameters><Parameters type="privat" - тип протоколу передачі  dest="com3" - com порт / ip адреса терміналу  method="cashback" - метод який буде виконано на терміналі  amount="0.60" -сума яка буде прийнята від клієнта  amountCash="1.00" - сума видачі готівки  merchantid="0" -індекс мерчанта  subMerchant="I232323232" - код суб мерчанта (не обов'язковий реквізит) /></InputParameters>)
+CardServ(<InputParameters>
+<Parameters
+type="privat" - тип протоколу передачі
+dest="com3" - com порт / ip адреса терміналу  method="cashback" - метод який буде виконано на терміналі  amount="0.60" -сума яка буде прийнята від клієнта  amountCash="1.00" - сума видачі готівки  merchantid="0" -індекс мерчанта  subMerchant="I232323232" - код суб мерчанта (не обов'язковий реквізит) />
+</InputParameters>)
 ```
 
 Опис структури XML:
@@ -1816,7 +1992,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
   **Значення, що повертається:** Методом **CachBack(**string XML**)** повертає Истина(true)/Ложь(false) результат виконання команди **CachBack(**string XML**)** (отриманий через **StatusBarXML(**string XML)
 
 ```
-<OutputParameters><Parameters paymentsystem="Visa" - платіжна система bankacquirer="приватбанк" - найменування банка еквайра  approvalcode="826346" - код авторизації  invoicenumber="1048890701" -номер чека підтвердженої транзакції  merchant="s1k90746" -номер мерчанта, яким здійснювалася операція  pan="4486********2575" - номер картки з урахуванням контрольної цифри  rrn="072074623209" - унікальний номер транзакції  terminalid="s1k90746" - ідентифікатор терміналу на хості  error="false" -наявність помилки (true/false)  errordescription="0" - опис помилки /></InputParameters>
+<OutputParameters>
+<Parameters
+paymentsystem="Visa" - платіжна система
+bankacquirer="приватбанк" - найменування банка еквайра  approvalcode="826346" - код авторизації  invoicenumber="1048890701" -номер чека підтвердженої транзакції  merchant="s1k90746" -номер мерчанта, яким здійснювалася операція  pan="4486********2575" - номер картки з урахуванням контрольної цифри  rrn="072074623209" - унікальний номер транзакції  terminalid="s1k90746" - ідентифікатор терміналу на хості  error="false" -наявність помилки (true/false)  errordescription="0" - опис помилки />
+</InputParameters>
 ```
 
 Опис структури XML:
@@ -1843,7 +2023,11 @@ Audit (Х звіт)
 Приклад XML :
 
 ```
-<InputParameters><Parameters type="privat" - тип протоколу передачі  dest="com3" - com порт / ip адреса терміналу  method="audit" - метод який буде виконано на терміналі  merchantId="0"  /></InputParameters>
+<InputParameters>
+<Parameters
+type="privat" - тип протоколу передачі
+dest="com3" - com порт / ip адреса терміналу  method="audit" - метод який буде виконано на терміналі  merchantId="0"  />
+</InputParameters>
 ```
 
 ---
@@ -1857,7 +2041,11 @@ Audit (Х звіт)
 Приклад XML :
 
 ```
-CardServ(<InputParameters><Parameters type="privat" - тип протоколу передачі  dest="com3" - com порт / ip адреса терміналу  method="Verify" - метод який буде виконано на терміналі  merchantId="0"  /></InputParameters>)
+CardServ(<InputParameters>
+<Parameters
+type="privat" - тип протоколу передачі
+dest="com3" - com порт / ip адреса терміналу  method="Verify" - метод який буде виконано на терміналі  merchantId="0"  />
+</InputParameters>)
 ```
 
 #### Identify(Ідентифікація )
@@ -1869,7 +2057,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
 Приклад XML :
 
 ```
-CardServ(<InputParameters><Parameters type="privat" - тип протоколу передачі  dest="com3" - com порт / ip адреса терміналу  method="Identify" - метод який буде виконано на терміналі merchantId="0"  /></InputParameters>)
+CardServ(<InputParameters>
+<Parameters
+type="privat" - тип протоколу передачі
+dest="com3" - com порт / ip адреса терміналу  method="Identify" - метод який буде виконано на терміналі merchantId="0"  />
+</InputParameters>)
 ```
 
 **Значення, що повертається:** Команда **Identify(**string XML**)** повертає Истина(true)/Ложь(false) 
@@ -1882,7 +2074,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
 Приклад XML :
 
 ```
-CardServ(<InputParameters><Parameters type="privat" - тип протоколу передачі  dest="com3" - com порт / ip адреса терміналу  method="getMerchantList" - метод який буде виконано на терміналі merchantId="0"  /></InputParameters>)
+CardServ(<InputParameters>
+<Parameters
+type="privat" - тип протоколу передачі
+dest="com3" - com порт / ip адреса терміналу  method="getMerchantList" - метод який буде виконано на терміналі merchantId="0"  />
+</InputParameters>)
 ```
 
 **Значення, що повертається:** Команда **getMerchantList (**string XML**)** повертає Истина(true)/Ложь(false) 
@@ -1895,7 +2091,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
 Приклад XML :
 
 ```
-CardServ(<InputParameters><Parameters type="privat" - тип протоколу передачі  dest="com3" - com порт / ip адреса терміналу/ написати demo для тестування  method="servicepbp" - метод який буде виконано на терміналі  amount="0.60" -сума яка буде прийнята від клієнта  amountofparts="6" - кількість частин оплати  merchantid="0" -індекDс мерчанта  subMerchant="I232323232" - код суб мерчанта (не обов'язковий реквізит) /></InputParameters>)
+CardServ(<InputParameters>
+<Parameters
+type="privat" - тип протоколу передачі
+dest="com3" - com порт / ip адреса терміналу/ написати demo для тестування  method="servicepbp" - метод який буде виконано на терміналі  amount="0.60" -сума яка буде прийнята від клієнта  amountofparts="6" - кількість частин оплати  merchantid="0" -індекDс мерчанта  subMerchant="I232323232" - код суб мерчанта (не обов'язковий реквізит) />
+</InputParameters>)
 ```
 
 Опис структури XML:
@@ -1915,7 +2115,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
 Приклад XML який повертає метод **ServicePbp :**
 
 ```
-<OutputParameters><Parameters paymentsystem="Visa" - платіжна система bankacquirer="приватбанк" - найменування банка еквайра  approvalcode="826346" - код авторизації  invoicenumber="1048890701" -номер чека підтвердженої транзакції  merchant="s1k90746" -номер мерчанта, яким здійснювалася операція  pan="4486********2575" - номер картки з урахуванням контрольної цифри  rrn="072074623209" - унікальний номер транзакції  terminalid="s1k90746" - ідентифікатор терміналу на хості  error="false" -наявність помилки (true/false)  errordescription="0" - опис помилки /></OutputParameters>
+<OutputParameters>
+<Parameters
+paymentsystem="Visa" - платіжна система
+bankacquirer="приватбанк" - найменування банка еквайра  approvalcode="826346" - код авторизації  invoicenumber="1048890701" -номер чека підтвердженої транзакції  merchant="s1k90746" -номер мерчанта, яким здійснювалася операція  pan="4486********2575" - номер картки з урахуванням контрольної цифри  rrn="072074623209" - унікальний номер транзакції  terminalid="s1k90746" - ідентифікатор терміналу на хості  error="false" -наявність помилки (true/false)  errordescription="0" - опис помилки />
+</OutputParameters>
 ```
 
 #### Оплата частинами ServiceRefPbp (з версії 5.7.9)
@@ -1926,7 +2130,11 @@ CardServ(<InputParameters><Parameters type="privat" - тип протокол�
 Приклад XML :
 
 ```
-CardServ(<InputParameters><Parameters type="privat" - тип протоколу передачі  dest="com3" - com порт / ip адреса терміналу/ написати demo для тестування  method="servicepbp" - метод який буде виконано на терміналі  amount="0.60" -сума яка буде прийнята від клієнта  agreementNum="6" - номер годи оплати частинами , на сліп чеку з терміналу з продажем  merchantid="6" -індекDс мерчанта , для оплати частинами 6  subMerchant="I232323232" - код суб мерчанта (не обов'язковий реквізит) /></InputParameters>)
+CardServ(<InputParameters>
+<Parameters
+type="privat" - тип протоколу передачі
+dest="com3" - com порт / ip адреса терміналу/ написати demo для тестування  method="servicepbp" - метод який буде виконано на терміналі  amount="0.60" -сума яка буде прийнята від клієнта  agreementNum="6" - номер годи оплати частинами , на сліп чеку з терміналу з продажем  merchantid="6" -індекDс мерчанта , для оплати частинами 6  subMerchant="I232323232" - код суб мерчанта (не обов'язковий реквізит) />
+</InputParameters>)
 ```
 
   **Значення, що повертається:** Методом **ServiceRefPbp (**string XML**)** повертає Истина(true)/Ложь(false) результат виконання команди **ServicePbp (**string XML**)** (отриманий через **StatusBarXML(**string XML)
