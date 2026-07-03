@@ -8,6 +8,7 @@
 
 > Посібник постачальника:
 > <https://docs.google.com/document/d/1R_N88MyLI3ZdzSotrsutgXOCCIkFDgAZ-rB9BVGgBh0/>
+> (локальна копія: [`webcheck-official-documentation.md`](webcheck-official-documentation.md))
 
 ## Зміст
 
@@ -16,6 +17,7 @@
 - [Transport](transport.md) — VBScript-воркер, двокрокова схема, кодування, hex
 - [Особливості](quirks.md) — неочевидна поведінка, відсутня в документації постачальника
 - [Карта вихідного коду](code-map.md) — де в репозиторії розташована кожна частина
+- [Офіційна документація постачальника](webcheck-official-documentation.md) — повна інструкція програміста ВебЧек (2021-2026)
 
 ### Методи
 
