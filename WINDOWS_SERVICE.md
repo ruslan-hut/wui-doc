@@ -67,6 +67,12 @@ wui.exe --service uninstall
 |---|---|
 | `wui.exe --service install` | `wui.exe --no-browser` |
 | `wui.exe --config C:\WebCheck\config.yaml --service install` | `wui.exe --config C:\WebCheck\config.yaml --no-browser` |
+| `wui.exe --bit 32 --service install` | `wui.exe --no-browser --bit 32` |
+
+Прапорець `--bit` (розрядність cscript.exe для мосту OLE/COM: `"32"`, `"64"`
+або порожнє значення для пошуку через PATH) має пріоритет над `cscript_bitness`
+з файлу конфігурації. Якщо його передано під час встановлення, він так само
+вбудовується в записаний командний рядок.
 
 Коли ви встановлюєте **без** `--config`, сервіс під час запуску використовує звичайне
 визначення конфігурації за замовчуванням:

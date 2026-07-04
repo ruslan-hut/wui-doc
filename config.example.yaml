@@ -51,7 +51,7 @@ ole:
   use_mock: false               # OLE_USE_MOCK - true для розробки/тестування
   mock_delay: 3s                # OLE_MOCK_DELAY
   use_native_ole: false         # OLE_USE_NATIVE - лишайте false; підтримуваний шлях - cscript
-  cscript_bitness: ""           # OLE_CSCRIPT_BITNESS - "" (за PATH), "32" (SysWOW64), "64" (System32); має збігатися з реєстрацією COM-сервера
+  cscript_bitness: ""           # OLE_CSCRIPT_BITNESS - "" (за PATH), "32" (SysWOW64), "64" (System32); має збігатися з реєстрацією COM-сервера; прапорець --bit має пріоритет
 
 license:
   enabled: true                 # LICENSE_HTTP_ENABLED
