@@ -27,6 +27,7 @@
 - [`GetSetingsRRO`](get-settings-rro.md) — інформація про ліцензію
 - [`ReportX` / `ReportZ` / `GetPeriodReport`](reports.md) — фіскальні звіти
 - [`AddOperator`](add-operator.md) — реєстрація/оновлення оператора
+- [`FiscalReceipt` / `OpenShift` / `CashInOut` / `GetCurrentStatus`](sales.md) — продажі, повернення, зміна та готівка
 
 ## Підтримка цієї документації
 

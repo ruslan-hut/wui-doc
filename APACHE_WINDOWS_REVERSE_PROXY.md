@@ -20,6 +20,7 @@ WUI слухає локальний TCP-порт (за замовчування�
 | Path | Призначення | Обов'язково? |
 |------|---------|-----------|
 | `/ws` | WebSocket — усі живі дані | **Так** (без нього застосунок марний) |
+| `/fleet` | WebSocket — до нього підключаються приєднані станції | Лише на центральному сервері (`central.enabled`) |
 | `/api/v1/support` | Контакти підтримки у верхній панелі | Якщо ви задали `support.*` у конфізі |
 | `/api/v1/health` | Перевірка стану | Опціонально |
 | `/files`, `/ProxyHandler` | Web worker цифрового підпису | Лише якщо ви використовуєте підписання |
@@ -112,10 +113,20 @@ C:\Apache24\bin\httpd.exe -k restart
     ProxyPreserveHost On
 
     # --- WebSocket: the UI connects to an ABSOLUTE /ws, so it lives at root ---
+    # Кожен WebSocket-шлях потребує ВЛАСНОГО правила. Шлях, який потрапляє у
+    # звичайний ProxyPass, проксіюється через HTTP, а це прибирає заголовок
+    # Upgrade — і бекенд відповідає 400 "bad handshake".
     RewriteEngine On
     RewriteCond %{HTTP:Upgrade} websocket  [NC]
     RewriteCond %{HTTP:Connection} upgrade [NC]
     RewriteRule ^/ws$  "ws://127.0.0.1:8080/ws"  [P,L]
+
+    # Лише для центрального сервера: станції підключаються саме за підшляхом,
+    # бо таку адресу ви їм даєте (wss://host/wui/fleet). Пропустіть, якщо цей
+    # екземпляр не є центральним сервером.
+    RewriteCond %{HTTP:Upgrade} websocket  [NC]
+    RewriteCond %{HTTP:Connection} upgrade [NC]
+    RewriteRule ^/wui/fleet$  "ws://127.0.0.1:8080/fleet"  [P,L]
 
     # --- Other absolute-root endpoints the bundle calls ---
     ProxyPass        /api/v1/       http://127.0.0.1:8080/api/v1/
@@ -142,6 +153,12 @@ C:\Apache24\bin\httpd.exe -k restart
 ```
 
 Відкрийте `http://cloud.example.com/wui/`.
+
+> **Центральний сервер за підшляхом:** правило `/wui/fleet` вище має стояти
+> **перед** рядком `ProxyPass /wui/`. Без нього станція під час приєднання
+> отримає `websocket: bad handshake (HTTP 400)`, бо Apache передав запит
+> звичайним HTTP і прибрав оновлення з'єднання. Див.
+> [CENTRAL_SERVER.md](CENTRAL_SERVER.md).
 
 > `/config.json` усе одно поверне 404 — це правильно і нешкідливо (це має значення лише
 > для режиму підтримки relay). Попередження в консолі `[support-config] falling back to local
@@ -237,6 +254,7 @@ C:\Apache24\bin\httpd.exe -k restart
 | Симптом | Причина / виправлення |
 |---------|-------------|
 | UI завантажується, але немає живих даних; WS не підключається | `mod_proxy_wstunnel` не завантажено, або WebSocket-`RewriteRule` стоїть **після** `ProxyPass /`. Завантажте модуль; розмістіть WS-правила першими. |
+| Станція повідомляє `bad handshake (HTTP 400)` під час приєднання | Для `/fleet` немає власного WebSocket-правила, тож він проксіюється звичайним HTTP. Додайте правило для цього шляху. |
 | `[support-config] falling back to local mode` (config.json 404) | **Очікувано.** `/config.json` лише для relay; ігноруйте. |
 | Відсутні контакти підтримки | `/api/v1/support` не проксіюється (конфігурації з підшляхом), або `support.*` порожній у `config.yaml`. |
 | Порожня сторінка / 404 на ресурсах під `/wui/` | base-href `Substitute` не застосовано — переконайтеся, що `mod_substitute` + `mod_filter` завантажені і присутній `RequestHeader unset Accept-Encoding` (gzip ламає SUBSTITUTE). |

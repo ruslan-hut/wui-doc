@@ -101,3 +101,19 @@ support:
   viber: ""                     # SUPPORT_VIBER - повний URL Viber (напр. "viber://chat?number=%2B380XXXXXXXXX")
   telegram: ""                  # SUPPORT_TELEGRAM - повний URL Telegram (напр. "https://t.me/yourbot")
   phone: ""                     # SUPPORT_PHONE - номер телефону для відображення (напр. "(095) 544 08 08")
+
+# Центральний сервер парку. Вмикайте на ОДНОМУ екземплярі: він додатково
+# відкриває WebSocket /fleet, до якого підключаються робочі станції. Свої каси
+# цей екземпляр зберігає й показує у власному списку як станцію "local".
+# Детальніше: CENTRAL_SERVER.md
+central:
+  enabled: false                # CENTRAL_ENABLED
+  external_url: ""              # CENTRAL_EXTERNAL_URL, напр. "wss://fleet.example.com/fleet"
+
+# Сервіс коротких кодів для приєднання станцій: центральний сервер публікує свою
+# адресу під шестизначним кодом, і оператор вводить його замість повної адреси.
+# Код реєстрації туди не потрапляє, і в передачі даних сервіс участі не бере —
+# приєднання працює й без нього, з адресою, введеною вручну.
+relay:
+  url: "https://web.che.ck.ua"  # RELAY_URL; "" — вимкнути
+  timeout: 10s                  # RELAY_TIMEOUT
