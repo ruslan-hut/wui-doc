@@ -19,6 +19,21 @@ WUI працює як легкий локальний сервіс на тій �
 
 ---
 
+## Завантаження
+
+- **Реліз** — [wui.exe](https://github.com/ruslan-hut/wui-doc/releases/latest/download/wui.exe): остання стабільна версія.
+- **Поточна збірка** — [wui.exe](https://github.com/ruslan-hut/wui-doc/releases/download/current/wui.exe): найсвіжіша збірка, оновлюється з кожною зміною; може містити неперевірені виправлення.
+
+Поруч із кожним `wui.exe` лежить `wui.exe.sha256` (контрольна сума SHA-256) — у тому ж релізі на сторінці [Releases](https://github.com/ruslan-hut/wui-doc/releases). Перевірка в PowerShell:
+
+```powershell
+Get-FileHash wui.exe -Algorithm SHA256
+```
+
+Хеш має збігтися з першим значенням у `wui.exe.sha256`.
+
+---
+
 ## Зміст документації
 
 ### Огляд та архітектура
